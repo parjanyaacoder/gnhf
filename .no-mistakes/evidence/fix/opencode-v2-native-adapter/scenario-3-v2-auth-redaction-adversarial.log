@@ -1,0 +1,48 @@
+=== SCENARIO 3: Adversarial OpenCode v2 Auth, Split Password, 64KB Eviction & Redaction ===
+exitCode: 0
+envCheck (parent auth vars stripped): {"ev":"env_check","hasParentUser":false,"hasParentPass":false}
+apiRequestCount: 8
+allApiRequestsAuthenticatedWithInitialRealPassword: true
+leakedRealPassword: false
+leakedPartialPasswordSuffix: false
+leakedStderrPassword: false
+leakedDecoyPassword: false
+sawMessagePostErrorLog: true
+sawRunErrorLog: true
+sawStderrMirrorLog: true
+sawServerCloseLog: true
+
+=== GIT LOG ===
+98f4f8a gnhf 1: iter 1 v2 auth ok
+a75162d init
+
+=== end-state.json ===
+{
+  "status": "aborted",
+  "stopCondition": "max iterations reached (2)",
+  "agentError": "opencode POST /api/session/ses_v2_2/prompt failed with 500: {\"error\":\"simulated prompt failure\"}",
+  "iterations": 2,
+  "successCount": 1,
+  "failCount": 1,
+  "endedAt": "2026-12-10T19:33:25.758Z"
+}
+
+=== SERVER HTTP & AUTH TRACE ===
+{"ev":"env_check","hasParentUser":false,"hasParentPass":false}
+{"ev":"http","method":"GET","url":"/global/health","authPresent":false,"authOk":false}
+{"ev":"http","method":"POST","url":"/session","authPresent":false,"authOk":false}
+{"ev":"http","method":"POST","url":"/api/session","authPresent":true,"authOk":true}
+{"ev":"http","method":"GET","url":"/api/event","authPresent":true,"authOk":true}
+{"ev":"http","method":"POST","url":"/api/session/ses_v2_1/prompt","authPresent":true,"authOk":true}
+{"ev":"http","method":"DELETE","url":"/api/session/ses_v2_1","authPresent":true,"authOk":true}
+{"ev":"http","method":"POST","url":"/api/session","authPresent":true,"authOk":true}
+{"ev":"http","method":"GET","url":"/api/event","authPresent":true,"authOk":true}
+{"ev":"http","method":"POST","url":"/api/session/ses_v2_2/prompt","authPresent":true,"authOk":true}
+{"ev":"http","method":"DELETE","url":"/api/session/ses_v2_2","authPresent":true,"authOk":true}
+
+=== REDACTED GNHF.LOG SAMPLES ===
+{"timestamp":"2026-12-10T19:33:22.530Z","pid":35976,"event":"opencode:server:stderr","port":59220,"line":"debug leaked token <redacted>","truncated":false}
+{"timestamp":"2026-12-10T19:33:22.530Z","pid":35976,"event":"opencode:server:stderr","port":59220,"line":"server password <redacted>","truncated":false}
+{"timestamp":"2026-12-10T19:33:22.664Z","pid":35976,"event":"opencode:message-post:error","sessionId":"ses_v2_2","elapsedMs":1,"error":{"name":"Error","message":"opencode POST /api/session/ses_v2_2/prompt failed with 500: {\"error\":\"simulated prompt failure\"}","stack":"Error: opencode POST /api/session/ses_v2_2/prompt failed with 500: {\"error\":\"simulated prompt failure\"}\n    at OpenCodeAgent.request (file://{run-worktree}/dist/cli.mjs:27983:10)\n    at process.processTicksAndRejections (node:internal/process/task_qu
+{"timestamp":"2026-12-10T19:33:22.665Z","pid":35976,"event":"opencode:run:error","sessionId":"ses_v2_2","elapsedMs":5,"error":{"name":"Error","message":"opencode POST /api/session/ses_v2_2/prompt failed with 500: {\"error\":\"simulated prompt failure\"}","stack":"Error: opencode POST /api/session/ses_v2_2/prompt failed with 500: {\"error\":\"simulated prompt failure\"}\n    at OpenCodeAgent.request (file://{run-worktree}/dist/cli.mjs:27983:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:
+{"timestamp":"2026-12-10T19:33:25.683Z","pid":35976,"event":"opencode:server:close","cwd":"/private/var/folders/xm/l_md9m4d413_lhg1n7m1p3n80000gn/T/gnhf-s3-v2-adv-KEv2Ib/repo","port":59220,"code":0,"signal":null,"stderr":"debug leaked token <redacted>\nserver password <redacted>\n","stdout":"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz

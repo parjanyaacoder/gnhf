@@ -1,0 +1,15 @@
+
+ RUN  v4.1.2 {run-worktree}
+
+ ✓ e2e/e2e.test.ts (19 tests | 14 skipped) 8401ms
+     ✓ runs one iteration from an argv prompt and cleans up the mock opencode server  1741ms
+     ✓ recovers an empty OpenCode turn in one CLI iteration  1711ms
+     ✓ fails the iteration when the OpenCode continuation is also empty  1688ms
+     ✓ reports an OpenCode provider overload as a clear retryable error, not a JSON parse failure  1543ms
+     ✓ shuts down the agent server when gnhf receives SIGINT  1716ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed | 14 skipped (19)
+   Start at  01:04:17
+   Duration  8.52s (transform 44ms, setup 0ms, import 55ms, tests 8.40s, environment 0ms)
+

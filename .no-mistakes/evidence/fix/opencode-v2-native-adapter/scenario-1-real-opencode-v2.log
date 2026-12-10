@@ -1,0 +1,83 @@
+=== SCENARIO 1: Real gnhf CLI + Real OpenCode v2.4.5 (offline local OpenAI-compatible mock LLM) ===
+exitCode: 0
+llmCalls: [{"kind":"title","model":"local-test","promptTokens":15,"completionTokens":5},{"kind":"tool_call","model":"local-test","promptTokens":100,"completionTokens":30},{"kind":"final_json","model":"local-test","promptTokens":120,"completionTokens":45}]
+expectedTokens: input=235, output=80
+reportedRunEndTokens: input=235, output=80
+sessionCreate: {"timestamp":"2026-12-10T19:19:19.760Z","pid":32139,"event":"opencode:session:create","sessionId":"ses_d9e9aae4cffeTVcmdYE6lN3COB","apiVersion":2}
+hasUnredactedPasswordInLogsOrOutput: false
+hasRedactedPasswordInLogs: true
+
+=== GIT LOG ===
+ec52b6c gnhf 1: Appended verification line to README.md via real OpenCode v2.4.5
+6c09470 init
+
+=== README.md ===
+# initial
+- real opencode v2.4.5 edit
+
+=== end-state.json ===
+{
+  "status": "aborted",
+  "stopCondition": "max iterations reached (1)",
+  "agentError": null,
+  "iterations": 1,
+  "successCount": 1,
+  "failCount": 0,
+  "endedAt": "2026-12-10T19:19:20.693Z"
+}
+
+=== KEY GNHF.LOG EVENTS ===
+{"timestamp":"2026-12-10T19:19:19.417Z","pid":32139,"event":"sleep:active","command":"caffeinate"}
+{"timestamp":"2026-12-10T19:19:19.418Z","pid":32139,"event":"run:start","args":["update readme","--agent","opencode","--model","localmock/local-test","--max-iterations","1"],"runId":"update-readme-685a91","runDir":"/private/var/folders/xm/l_md9m4d413_lhg1n7m1p3n80000gn/T/gnhf-s1-real-v2-5GMBvD/repo/.gnhf/runs/update-readme-685a91","agent":"opencode","promptLength":13,"promptFromStdin":false,"startIteration":0,"maxIterations":1,"preventSleep":true,"worktree":false,"worktreePath":null,"currentBranch":false,"push":false,"platform":"darwin","nodeVersion":"v22.23.3","gnhfVersion":"0.1.53"}
+{"timestamp":"2026-12-10T19:19:19.428Z","pid":32139,"event":"orchestrator:start","agent":"opencode","runId":"update-readme-685a91","startIteration":0,"maxIterations":1,"maxRateLimitWaitMs":86400000,"push":false,"maxConsecutiveFailures":3,"baseCommit":"6c094704480905411e89eceeafd9c0154ce95e60","initialCommitCount":0}
+{"timestamp":"2026-12-10T19:19:19.445Z","pid":32139,"event":"iteration:start","iteration":1,"promptLength":2111,"consecutiveFailures":0,"totalInputTokens":0,"totalOutputTokens":0,"git":{"head":"6c094704480905411e89eceeafd9c0154ce95e60","branch":"gnhf/update-readme-685a91","commitCount":0}}
+{"timestamp":"2026-12-10T19:19:19.445Z","pid":32139,"event":"agent:run:start","iteration":1,"agent":"opencode","logPath":"/private/var/folders/xm/l_md9m4d413_lhg1n7m1p3n80000gn/T/gnhf-s1-real-v2-5GMBvD/repo/.gnhf/runs/update-readme-685a91/iteration-1.jsonl"}
+{"timestamp":"2026-12-10T19:19:19.446Z","pid":32139,"event":"opencode:run:start","cwd":"/private/var/folders/xm/l_md9m4d413_lhg1n7m1p3n80000gn/T/gnhf-s1-real-v2-5GMBvD/repo","promptLength":2111,"hasLogPath":true}
+{"timestamp":"2026-12-10T19:19:19.450Z","pid":32305,"event":"opencode:spawn","cwd":"/private/var/folders/xm/l_md9m4d413_lhg1n7m1p3n80000gn/T/gnhf-s1-real-v2-5GMBvD/repo","port":58924,"detached":true,"bin":"opencode"}
+{"timestamp":"2026-12-10T19:19:19.726Z","pid":32139,"event":"opencode:server:ready","port":58924,"elapsedMs":276}
+{"timestamp":"2026-12-10T19:19:19.730Z","pid":32139,"event":"opencode:request:non-ok","method":"POST","path":"/session","status":405,"elapsedMs":4,"bodySample":""}
+{"timestamp":"2026-12-10T19:19:19.760Z","pid":32139,"event":"opencode:session:create","sessionId":"ses_d9e9aae4cffeTVcmdYE6lN3COB","apiVersion":2}
+{"timestamp":"2026-12-10T19:19:19.761Z","pid":32139,"event":"opencode:stream:start","sessionId":"ses_d9e9aae4cffeTVcmdYE6lN3COB"}
+{"timestamp":"2026-12-10T19:19:19.762Z","pid":32139,"event":"opencode:message-post:start","sessionId":"ses_d9e9aae4cffeTVcmdYE6lN3COB","promptLength":2598}
+{"timestamp":"2026-12-10T19:19:20.009Z","pid":32139,"event":"opencode:message-post:end","sessionId":"ses_d9e9aae4cffeTVcmdYE6lN3COB","elapsedMs":247}
+{"timestamp":"2026-12-10T19:19:20.569Z","pid":32139,"event":"opencode:stream:end","sessionId":"ses_d9e9aae4cffeTVcmdYE6lN3COB","elapsedMs":808,"bytesRead":18745,"sawSessionIdle":true,"telemetry":{"eventCounts":{"server.connected":1,"project.updated":1,"integration.updated":1,"provider.updated":1,"model.updated":1,"vcs.branch.updated":1,"agent.updated":1,"command.updated":1,"skill.updated":1,"artifact.updated":1,"websearch.updated":1,"reference.updated":1,"plugin.updated":1,"session.inbox.enqueued":1,"session.execution.started":1,"session.instructions.updated":1,"session.inbox.delivered":1,"session.usage.updated":3,"session.renamed":1,"session.step.started":2,"session.step.first-token":2,"session.tool.input.started":1,"session.tool.input.ended":1,"session.tool.called":1,"session.step.streamed":2,"shell.created":1,"session.tool.progress":1,"shell.exited":1,"session.tool.success":1,"experimental.job.updated":1,"session.step.ended":2,"session.text.started":1,"session.text.delta":1,"session.text.ended":1,"session.execution.succeeded":1},"firstEventAtMs":1,"lastEventAtMs":806,"lastHeartbeatAtMs":null,"msSinceLastEvent":2,"phaseTransitions":[{"phase":"final_answer","atMs":793}],"currentPhase":"final_answer","sawSessionIdle":true}}
+{"timestamp":"2026-12-10T19:19:20.570Z","pid":32139,"event":"opencode:output:structured","sessionId":"ses_d9e9aae4cffeTVcmdYE6lN3COB","source":"final_answer","outputTextLength":239}
+{"timestamp":"2026-12-10T19:19:20.570Z","pid":32139,"event":"opencode:run:end","sessionId":"ses_d9e9aae4cffeTVcmdYE6lN3COB","elapsedMs":1124,"inputTokens":235,"outputTokens":80}
+{"timestamp":"2026-12-10T19:19:20.573Z","pid":32139,"event":"opencode:session:delete","sessionId":"ses_d9e9aae4cffeTVcmdYE6lN3COB"}
+{"timestamp":"2026-12-10T19:19:20.573Z","pid":32139,"event":"agent:run:end","iteration":1,"elapsedMs":1128,"success":true,"inputTokens":235,"outputTokens":80,"cacheReadTokens":0,"cacheCreationTokens":0,"estimated":false}
+{"timestamp":"2026-12-10T19:19:20.628Z","pid":32139,"event":"iteration:end","iteration":1,"elapsedMs":1183,"success":true,"summary":"Appended verification line to README.md via real OpenCode v2.4.5","keyChanges":1,"keyLearnings":1,"consecutiveFailures":0,"totalInputTokens":235,"totalOutputTokens":80,"tokensEstimated":false,"commitCount":1}
+{"timestamp":"2026-12-10T19:19:20.628Z","pid":32139,"event":"orchestrator:abort","reason":"max iterations reached (1)","iteration":1,"consecutiveFailures":0}
+{"timestamp":"2026-12-10T19:19:20.628Z","pid":32305,"event":"opencode:shutdown","cwd":"/private/var/folders/xm/l_md9m4d413_lhg1n7m1p3n80000gn/T/gnhf-s1-real-v2-5GMBvD/repo","port":58924}
+{"timestamp":"2026-12-10T19:19:20.660Z","pid":32139,"event":"opencode:server:close","cwd":"/private/var/folders/xm/l_md9m4d413_lhg1n7m1p3n80000gn/T/gnhf-s1-real-v2-5GMBvD/repo","port":58924,"code":143,"signal":null,"stderr":"454c5ab1 message=\"watcher stopped\" path=\"/Library/Application Support\" type=entries http.span=878 role=server\ntimestamp=2026-12-10T19:19:20.641Z level=INFO run=454c5ab1 message=\"watcher stopped\" path=/ type=entries http.span=878 role=server\ntimestamp=2026-12-10T19:19:20.641Z level=INFO run=454c5ab1 message=\"watcher stopped\" path=/private type=entries http.span=878 role=server\ntimestamp=2026-12-10T19:19:20.641Z level=INFO run=454c5ab1 message=\"watcher stopped\" path=/private/var type=entries http.span=878 role=server\ntimestamp=2026-12-10T19:19:20.641Z level=INFO run=454c5ab1 message=\"watcher stopped\" path=/private/var/folders type=entries http.span=878 role=server\ntimestamp=2026-12-10T19:19:20.641Z level=INFO run=454c5ab1 message=\"watcher stopped\" path=/private/var/folders/xm type=entries http.span=878 role=server\ntimestamp=2026-12-10T19:19:20.641Z level=INFO run=454c5ab1 message=\"watcher stopped\" path=/private/var/folders/xm/l_md9m4d413_lhg1n7m1p3n80000gn type=entries http.span=878 role=server\ntimestamp=2026-12-10T19:19:20.641Z level=INFO run=454c5ab1 message=\"watcher stopped\" path=/private/var/folders/xm/l_md9m4d413_lhg1n7m1p3n80000gn/T type=entries http.span=878 role=server\ntimestamp=2026-12-10T19:19:20.641Z level=INFO run=454c5ab1 message=\"watcher stopped\" path=/private/var/folders/xm/l_md9m4d413_lhg1n7m1p3n80000gn/T/gnhf-s1-real-v2-5GMBvD type=entries http.span=878 role=server\ntimestamp=2026-12-10T19:19:20.641Z level=INFO run=454c5ab1 message=\"watcher stopped\" path=/private/var/folders/xm/l_md9m4d413_lhg1n7m1p3n80000gn/T/gnhf-s1-real-v2-5GMBvD/repo type=entries http.span=878 role=server\ntimestamp=2026-12-10T19:19:20.641Z level=INFO run=454c5ab1 message=\"watcher stopped\" path=/var/folders/xm/l_md9m4d413_lhg1n7m1p3n80000gn/T/gnhf-s1-real-v2-5GMBvD/home type=entries http.span=878 role=server\ntimestamp=2026-12-10T19:19:20.641Z level=INFO run=454c5ab1 message=\"watcher stopped\" path=/var/folders/xm/l_md9m4d413_lhg1n7m1p3n80000gn/T/gnhf-s1-real-v2-5GMBvD/home/.config/opencode type=directory http.span=878 role=server\n","stdout":"server listening on http://127.0.0.1:58924\nserver password <redacted>\n"}
+{"timestamp":"2026-12-10T19:19:20.661Z","pid":32139,"event":"opencode:shutdown:done","port":58924,"elapsedMs":33}
+{"timestamp":"2026-12-10T19:19:20.661Z","pid":32139,"event":"orchestrator:end","status":"aborted","iterations":1,"successCount":1,"failCount":0,"totalInputTokens":235,"totalOutputTokens":80,"commitCount":1}
+{"timestamp":"2026-12-10T19:19:20.661Z","pid":32139,"event":"sleep:cleanup","command":"caffeinate"}
+{"timestamp":"2026-12-10T19:19:20.778Z","pid":32139,"event":"run:complete","signal":null,"status":"aborted","iterations":1,"successCount":1,"failCount":0,"totalInputTokens":235,"totalOutputTokens":80,"totalCacheReadTokens":0,"totalCacheCreationTokens":0,"totalTokens":315,"commitCount":1,"worktreePath":null}
+
+=== REAL OPENCODE V2 SSE EVENTS ===
+server.connected: {"stream":"ec004bca-5dc5-48d5-ac41-2e77c0502527"}
+session.inbox.enqueued: {"inboxID":"msg_2616551ea001QvOzjnRjLy3wy9","sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","item":{"type":"user","payload":{"text":"You are working autonomously towards an objective 
+session.execution.started: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB"}
+session.instructions.updated: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","delta":{"core/codemode":"828257c569f9d82c995ae7ef8bdd8980c3bce9d06a45b3975016d1867ae65bdb","core/skill-guidance":"0fcf81582b0bdb08251
+session.inbox.delivered: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","inboxID":"msg_2616551ea001QvOzjnRjLy3wy9"}
+session.usage.updated: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","cost":0,"tokens":{"input":15,"output":5,"reasoning":0,"cache":{"read":0,"write":0}}}
+session.renamed: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","title":"Update README"}
+session.step.started: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","agent":"build","model":{"id":"local-test","providerID":"localmock","variant":"default"},"assistantMessageID":"msg_2616552c40010m2RNXX
+session.step.first-token: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","assistantMessageID":"msg_2616552c40010m2RNXXofB7urR"}
+session.tool.input.started: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","assistantMessageID":"msg_2616552c40010m2RNXXofB7urR","id":"call_1","name":"bash"}
+session.tool.input.ended: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","assistantMessageID":"msg_2616552c40010m2RNXXofB7urR","id":"call_1","text":"{\"command\":\"echo \\\"- real opencode v2.4.5 edit\\\" >>
+session.tool.called: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","assistantMessageID":"msg_2616552c40010m2RNXXofB7urR","id":"call_1","input":{"command":"echo \"- real opencode v2.4.5 edit\" >> README
+session.step.streamed: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","assistantMessageID":"msg_2616552c40010m2RNXXofB7urR"}
+session.tool.progress: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","assistantMessageID":"msg_2616552c40010m2RNXXofB7urR","id":"call_1","metadata":{"shellID":"sh_2616552f700124uTFpcl9jPYJD"}}
+session.tool.success: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","assistantMessageID":"msg_2616552c40010m2RNXXofB7urR","id":"call_1","content":[{"type":"text","text":"<tool-repair>\nThere is no \"bas
+session.step.ended: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","assistantMessageID":"msg_2616552c40010m2RNXXofB7urR","finish":"tool-calls","rawFinish":"tool_calls","tokens":{"input":100,"output":30
+session.usage.updated: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","cost":0,"tokens":{"input":115,"output":35,"reasoning":0,"cache":{"read":0,"write":0}}}
+session.step.started: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","agent":"build","model":{"id":"local-test","providerID":"localmock","variant":"default"},"assistantMessageID":"msg_2616554da001IHDF54s
+session.step.first-token: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","assistantMessageID":"msg_2616554da001IHDF54sphT0Dan"}
+session.text.started: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","assistantMessageID":"msg_2616554da001IHDF54sphT0Dan","ordinal":0}
+session.text.delta: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","assistantMessageID":"msg_2616554da001IHDF54sphT0Dan","ordinal":0,"delta":"{\"success\":true,\"summary\":\"Appended verification line 
+session.text.ended: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","assistantMessageID":"msg_2616554da001IHDF54sphT0Dan","ordinal":0,"text":"{\"success\":true,\"summary\":\"Appended verification line t
+session.step.streamed: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","assistantMessageID":"msg_2616554da001IHDF54sphT0Dan"}
+session.step.ended: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","assistantMessageID":"msg_2616554da001IHDF54sphT0Dan","finish":"stop","rawFinish":"stop","tokens":{"input":120,"output":45,"reasoning"
+session.usage.updated: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB","cost":0,"tokens":{"input":235,"output":80,"reasoning":0,"cache":{"read":0,"write":0}}}
+session.execution.succeeded: {"sessionID":"ses_d9e9aae4cffeTVcmdYE6lN3COB"}
